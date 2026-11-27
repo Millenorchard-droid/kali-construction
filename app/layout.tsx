@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/figtree";
 import "./globals.css";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import WhatsAppFloat from "@/components/WhatsAppFloat";
+import "./concepts/shared.css";
+import "./concepts/concept-1.css";
+import "./concepts/concept-2.css";
+import "./concepts/concept-3.css";
+import SiteFrame from "@/components/SiteFrame";
 
 export const metadata: Metadata = {
   title: "Kali Construction | Property repairs, maintenance and construction",
@@ -20,10 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
       </head>
       <body>
-        <Nav />
-        <main className="page-enter">{children}</main>
-        <Footer />
-        <WhatsAppFloat />
+        <SiteFrame>{children}</SiteFrame>
       </body>
     </html>
   );

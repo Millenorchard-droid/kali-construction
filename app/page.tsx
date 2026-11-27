@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import Picker from "@/components/Picker";
 import Counter from "@/components/Counter";
 import HowItWorks from "@/components/HowItWorks";
@@ -13,7 +13,7 @@ export default function Home() {
       <section className="hero">
         <div className="wrap">
           <p className="eyebrow hero-eyebrow">ALL TRADES • LONDON &amp; SURROUNDING AREAS</p>
-          <h1>We get to the bottom of it.</h1>
+          <h1>We get to the <span className="hero-mark">bottom of it.</span></h1>
           <p className="lead">Fix what isn’t working. From everyday repairs to larger renovations<br />and building work, we’ll manage the job from start to finish.</p>
           <div className="hero-actions on-dark">
             <Link href="/quote" className="btn-filled">Request a Quote →</Link>
@@ -24,11 +24,11 @@ export default function Home() {
       </section>
 
       {/* Numbers */}
-      <section className="section">
+      <section className="section stats-section">
         <h2 className="hd tight" style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)", textAlign: "center", marginBottom: 48 }}>Numbers that don&apos;t lie.</h2>
-        <div style={{ display: "flex", gap: 16, flexWrap: "wrap", justifyContent: "center" }}>
+        <div className="stats-row" style={{ display: "flex", gap: 16, flexWrap: "wrap", justifyContent: "center" }}>
           {STATS.map((s) => (
-            <div key={s.label} style={{ background: "var(--sand-soft)", border: "1px solid var(--line)", borderRadius: 24, padding: "40px 24px", flex: "1 1 0", minWidth: 200, textAlign: "center" }}>
+            <div key={s.label} className="stat-box" style={{ background: "var(--sand-soft)", border: "1px solid var(--line)", borderRadius: 24, padding: "40px 24px", flex: "1 1 0", minWidth: 200, textAlign: "center" }}>
               {"text" in s && s.text ? (
                 <p className="hd tight" style={{ fontSize: 48, lineHeight: 1, margin: 0 }}>{s.text}</p>
               ) : (
@@ -50,7 +50,7 @@ export default function Home() {
       </section>
 
       {/* Testimonials (same cards as the Testimonials page, links through to it) */}
-      <section className="section">
+      <section className="section home-testimonials">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 16, marginBottom: 40 }}>
           <div>
             <p className="eyebrow" style={{ marginBottom: 12 }}>TESTIMONIALS</p>
@@ -68,9 +68,9 @@ export default function Home() {
       </section>
 
       {/* Get started */}
-      <section id="get-started" className="wrap" style={{ paddingBottom: 80, scrollMarginTop: 100 }}>
+      <section id="get-started" className="wrap get-started" style={{ paddingBottom: 80, scrollMarginTop: 100 }}>
         <div className="dark get-started-box" style={{ padding: 40 }}>
-          <h2 className="hd tight" style={{ color: "#f6f6f4", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", textTransform: "uppercase", marginBottom: 32 }}>Get started</h2>
+          <h2 className="hd tight" style={{ color: "var(--on-dark)", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", textTransform: "uppercase", marginBottom: 32 }}>Get started</h2>
           <div className="grid-3">
             <div className="contact-card">
               <p className="eyebrow" style={{ color: "var(--stone-on-dark)", marginBottom: 12 }}>CALL US</p>

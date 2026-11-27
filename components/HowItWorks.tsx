@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { STEPS } from "@/lib/content";
 import { ARTS, useInView } from "@/components/StepArt";
 

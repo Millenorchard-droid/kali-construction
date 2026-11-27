@@ -6,7 +6,7 @@ import { FAQS } from "@/lib/content";
 export default function Faq() {
   const [open, setOpen] = useState<number | null>(null);
   return (
-    <section style={{ background: "var(--sand-soft)" }}>
+    <section className="faq-section" style={{ background: "var(--sand-soft)" }}>
       <div style={{ maxWidth: 820, margin: "0 auto", padding: "80px 20px" }}>
         <h2 className="hd tight" style={{ fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)", textAlign: "center", marginBottom: 56 }}>Questions?</h2>
         <div>

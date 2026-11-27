@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import IconTile from "@/components/Icon";
 import StepCards from "@/components/StepCards";
 import FinalCta from "@/components/FinalCta";
@@ -17,7 +17,7 @@ export default function Services() {
         </p>
       </section>
 
-      <section className="wrap" style={{ paddingBottom: 80 }}>
+      <section className="wrap services-grid" style={{ paddingBottom: 80 }}>
         <div className="grid-3">
           {SERVICES.map((s) => (
             <Link key={s.title} href={`/quote?service=${serviceSlug(s.title)}`} className="card-white lift service-card" style={{ padding: 24, display: "flex", flexDirection: "column", gap: 16, minHeight: 228 }}>

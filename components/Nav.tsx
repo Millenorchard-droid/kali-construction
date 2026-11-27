@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/SiteLink";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
+import { conceptBase } from "@/lib/concepts";
 
 const LINKS = [
   { href: "/services", label: "Services" },
@@ -14,6 +15,7 @@ const LINKS = [
 export default function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const current = pathname.slice(conceptBase(pathname).length) || "/";
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -23,7 +25,7 @@ export default function Nav() {
         <Link href="/" className="nav-logo" aria-label="Kali Construction home">KALI</Link>
         <div className="perk-nav-links">
           {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className={`navlink${pathname === l.href ? " active" : ""}`}>
+            <Link key={l.href} href={l.href} className={`navlink${current === l.href ? " active" : ""}`}>
               {l.label}
             </Link>
           ))}

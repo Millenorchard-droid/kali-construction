@@ -1,0 +1,17 @@
+.cmp { max-width: 1320px; margin: 0 auto; padding: 32px 20px 48px; color: #252824; }
+.cmp-head h1 { font-family: var(--font-head); font-size: clamp(1.5rem, 3vw, 2.1rem); letter-spacing: -0.03em; margin-bottom: 8px; }
+.cmp-head p { color: #64685F; margin-bottom: 24px; }
+.cmp-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+.cmp-tab { text-align: left; display: flex; flex-direction: column; gap: 8px; padding: 16px; background: #FAFAF6; border: 2px solid #DCDDD2; border-radius: 14px; cursor: pointer; color: inherit; }
+.cmp-tab span { font-size: 13px; color: #64685F; line-height: 1.45; }
+.cmp-tab[aria-pressed="true"] { border-color: #252824; box-shadow: 0 8px 24px rgba(37, 40, 36, .14); }
+.cmp-swatches { display: flex; gap: 4px; margin-top: auto; }
+.cmp-swatches i { width: 18px; height: 18px; border-radius: 5px; border: 1px solid #DCDDD2; }
+.cmp-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.cmp-bar > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.cmp-chip { padding: 9px 14px; font-size: 13px; font-weight: 600; border: 1px solid #DCDDD2; background: #FAFAF6; border-radius: 999px; cursor: pointer; color: inherit; }
+.cmp-chip[aria-pressed="true"] { background: #252824; border-color: #252824; color: #FAFAF6; }
+.cmp-open { font-size: 14px; font-weight: 600; border-bottom: 1px solid currentColor; }
+.cmp-stage { background: #DCDDD2; border-radius: 14px; padding: 10px; overflow: hidden; }
+@media (max-width: 900px) { .cmp-tabs { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .cmp-tabs { grid-template-columns: 1fr; } }

@@ -23,6 +23,8 @@
   --sand-card: #e6e4dc;      /* cream, deeper: icon tiles and chips */
   --line: #d9d7ce;           /* border */
   --graphite: #66685f;       /* secondary text */
+  --on-dark: #f6f6f4;        /* headings on charcoal */
+  --on-dark-muted: #cfcfc8;  /* body text on charcoal */
   --stone: #999a92;          /* tertiary text (decorative only: fails AA on light surfaces) */
   --stone-on-dark: #b4b5ad;  /* tertiary text on charcoal, 4.8:1 on raised surfaces */
 

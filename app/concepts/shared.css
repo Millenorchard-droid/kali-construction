@@ -1,0 +1,48 @@
+/* ------------------------------------------------------------------
+   Shared plumbing for the design previews. It only maps each concept's
+   own tokens onto the existing components. No colours are defined here.
+   Everything is scoped to .concept, so the original site is untouched.
+------------------------------------------------------------------- */
+.concept { background: var(--cream); color: var(--ink); min-height: 100vh; }
+.concept :is(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.concept .field:focus { border-color: var(--ink); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lime) 75%, transparent); }
+
+.concept .btn-filled, .concept .nav-cta { background: var(--lime); color: var(--on-lime); transition: background .2s, transform .2s, color .2s; }
+.concept .btn-filled:hover, .concept .nav-cta:hover { background: var(--lime-strong); transform: translateY(-2px); }
+
+.concept .hero p.lead { color: var(--on-dark-muted); }
+.concept .hero h1 { color: var(--on-dark); }
+.concept .dark { background: var(--dark-bg); color: var(--on-dark); }
+.concept .hiw-section { background: var(--dark-bg); }
+.concept .hiw-section .eyebrow { color: var(--on-dark-muted); }
+.concept .hiw-section .section > .hd { color: var(--on-dark); }
+.concept .about-band { background: var(--dark-bg); }
+.concept .about-band .about-h2 { color: var(--on-dark); }
+.concept .about-band .eyebrow { color: var(--on-dark-muted); }
+
+.concept .footer { background: var(--footer-bg); color: var(--on-dark); }
+.concept .footer .nav-logo { color: var(--on-dark) !important; }
+.concept .footer li, .concept .footer li a, .concept .footer-brand p { color: var(--on-dark-muted); }
+.concept .footer h4 { color: var(--on-dark); }
+.concept .footer .accent, .concept .footer li a:hover { color: var(--lime); }
+.concept .footer-legal { color: var(--on-dark-muted); border-top-color: var(--keyline-dark); }
+
+.concept .mobile-menu { background: var(--dark-bg); }
+.concept .mobile-menu a { color: var(--on-dark); padding: 4px 0; }
+.concept .mobile-menu a.accent { color: var(--lime); }
+
+.concept .whatsapp-float { background: var(--lime); color: var(--on-lime); box-shadow: 0 10px 28px color-mix(in srgb, var(--dark-bg) 38%, transparent); border: 2px solid var(--dark-bg); }
+.concept .whatsapp-float:hover { background: var(--lime-strong); }
+
+/* photos: consistent crop and a quiet zoom on hover */
+.concept .t-photo img { transition: transform .5s ease; }
+.concept .t-card:hover .t-photo img { transform: scale(1.04); }
+
+@media (prefers-reduced-motion: reduce) {
+  .concept *, .concept *::before, .concept *::after { transition: none !important; }
+}
+
+/* Tablet: three columns are too narrow for the service tags, so use two */
+@media (min-width: 769px) and (max-width: 1000px) {
+  .concept .services-grid .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
