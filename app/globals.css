@@ -127,7 +127,8 @@ h1, h2, h3 { margin: 0; }
 select.field.is-empty { color: var(--graphite); }
 select.field option { color: var(--ink); }
 .field-error { font-size: 12px; color: #b3261e; margin-top: 6px; }
-.field-label-accent { color: var(--lime); } /* Quote page dropdown headers */
+/* Quote page dropdown headers: charcoal on a lime highlight (lime text alone was unreadable on off-white) */
+.field-label-accent { display: table; background: var(--lime); color: var(--ink); border-radius: 9999px; padding: 5px 12px; }
 .opt { border: 1px solid var(--line); background: var(--white); border-radius: 14px; padding: 12px 14px; font-size: 13px; font-weight: 500; cursor: pointer; text-align: center; color: var(--ink); transition: all .15s; }
 .opt:hover { border-color: var(--ink); }
 .opt.active { background: var(--lime-soft); border-color: var(--ink); }
