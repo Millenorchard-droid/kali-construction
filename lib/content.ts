@@ -1,10 +1,10 @@
 // All site copy lives here so Nelly can edit wording without touching components.
 
 export const CONTACT = {
-  phoneDisplay: "0330 380 0142",
-  phoneHref: "tel:03303800142",
-  whatsappHref: "https://wa.me/443303800142",
-  email: "hello@kaliconstruction.co.uk",
+  phoneDisplay: "07356 070664",
+  phoneHref: "tel:+447356070664",
+  whatsappHref: "https://wa.me/447356070664",
+  email: "info@kaliconstruction.co.uk",
 };
 
 // Point 2, Section 4. Leave as null until Nelly supplies the real details.

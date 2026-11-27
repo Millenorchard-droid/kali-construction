@@ -10,6 +10,7 @@ export default function CommercialForm() {
   const [sites, setSites] = useState(COMMERCIAL_OPTIONS.sites[0]);
   const [callback, setCallback] = useState("");
   const [error, setError] = useState("");
+  const [open, setOpen] = useState<Record<string, boolean>>({});
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -35,20 +36,28 @@ export default function CommercialForm() {
     );
   }
 
-  const group = (label: string, opts: readonly string[], val: string, set: (v: string) => void, cols: number) => (
-    <div style={{ marginBottom: 24 }}>
-      <p className="field-label">{label}</p>
-      <div className={`opt-grid${opts.every((o) => o.length <= 5) ? " short" : ""}`} style={{ "--cols": cols } as React.CSSProperties}>
-        {opts.map((o) => <button type="button" key={o} className={`opt${val === o ? " active" : ""}`} onClick={() => set(o)}>{o}</button>)}
+  // One accordion row per question. All closed to start; the current choice shows on the row.
+  const group = (id: string, label: string, opts: readonly string[], val: string, set: (v: string) => void, cols: number) => (
+    <div className={`acc-item${open[id] ? " open" : ""}`}>
+      <button type="button" id={`${id}-btn`} className="acc-btn" aria-expanded={Boolean(open[id])} aria-controls={`${id}-panel`} onClick={() => setOpen((o) => ({ ...o, [id]: !o[id] }))}>
+        <span>{label}</span>
+        <span className="acc-side"><span>{val}</span><span className="acc-plus" aria-hidden="true">+</span></span>
+      </button>
+      <div id={`${id}-panel`} role="region" aria-labelledby={`${id}-btn`} className="acc-panel" hidden={!open[id]}>
+        <div className={`opt-grid${opts.every((o) => o.length <= 5) ? " short" : ""}`} style={{ "--cols": cols } as React.CSSProperties}>
+          {opts.map((o) => <button type="button" key={o} className={`opt${val === o ? " active" : ""}`} aria-pressed={val === o} onClick={() => set(o)}>{o}</button>)}
+        </div>
       </div>
     </div>
   );
 
   return (
     <form onSubmit={onSubmit} noValidate className="card-white commercial-form" style={{ padding: 28 }}>
-      {group("What can we help you with?", COMMERCIAL_OPTIONS.help, help, setHelp, 4)}
-      {group("What are you looking for?", COMMERCIAL_OPTIONS.looking, looking, setLooking, 3)}
-      {group("How many properties or sites is this for?", COMMERCIAL_OPTIONS.sites, sites, setSites, 4)}
+      <div className="acc">
+        {group("c-help", "What can we help you with?", COMMERCIAL_OPTIONS.help, help, setHelp, 4)}
+        {group("c-looking", "What are you looking for?", COMMERCIAL_OPTIONS.looking, looking, setLooking, 3)}
+        {group("c-sites", "How many properties or sites is this for?", COMMERCIAL_OPTIONS.sites, sites, setSites, 4)}
+      </div>
       <div style={{ marginBottom: 16 }}>
         <label className="field-label" htmlFor="c-where">Where is the work needed?</label>
         <input id="c-where" name="where" className="field" placeholder="e.g. London, M40 corridor, or postcodes..." />

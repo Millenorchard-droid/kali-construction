@@ -42,7 +42,7 @@ export default function Footer() {
             <ul>
               <li><a href={CONTACT.phoneHref}>Call {CONTACT.phoneDisplay}</a></li>
               <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-              <li><a href={CONTACT.whatsappHref} className="accent">WhatsApp Us →</a></li>
+              <li><a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" className="accent">WhatsApp Us →</a></li>
             </ul>
           </div>
         </div>

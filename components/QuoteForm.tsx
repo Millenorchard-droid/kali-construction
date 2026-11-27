@@ -66,7 +66,7 @@ export default function QuoteForm({ initialService = "" }: { initialService?: st
   return (
     <form onSubmit={onSubmit} noValidate className="card-white quote-form">
       <div style={{ marginBottom: 24 }}>
-        <label className="field-label" htmlFor="q-service">What do you need help with?</label>
+        <label className="field-label field-label-accent" htmlFor="q-service">What do you need help with?</label>
         <select id="q-service" name="service" value={need} onChange={(e) => setNeed(e.target.value)} required aria-invalid={Boolean(errors.need)} aria-describedby={errors.need ? "q-service-error" : undefined} className={`field${need ? "" : " is-empty"}`}>
           <option value="" disabled>Select a service</option>
           {SERVICES.map((s) => <option key={s.title} value={s.title}>{s.title}</option>)}
@@ -82,7 +82,7 @@ export default function QuoteForm({ initialService = "" }: { initialService?: st
       </div>
 
       <div style={{ marginBottom: 16 }}>
-        <label className="field-label" htmlFor="q-cb">Preferred Callback Time</label>
+        <label className="field-label field-label-accent" htmlFor="q-cb">Preferred Callback Time</label>
         <select id="q-cb" name="callback" className={`field${callback ? "" : " is-empty"}`} value={callback} onChange={(e) => setCallback(e.target.value)}>
           <option value="" disabled>Select a time</option>
           {CALLBACK_TIMES.map((t) => <option key={t} value={t}>{t}</option>)}
