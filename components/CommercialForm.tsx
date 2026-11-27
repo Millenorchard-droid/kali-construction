@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CALLBACK_TIMES, COMMERCIAL_OPTIONS } from "@/lib/content";
+import { CALLBACK_TIMES, COMMERCIAL_OPTIONS, CONTACT } from "@/lib/content";
 import { submitForm } from "@/lib/submit";
 
 export default function CommercialForm() {
@@ -11,7 +11,8 @@ export default function CommercialForm() {
   const [callback, setCallback] = useState("");
   const [error, setError] = useState("");
   const [open, setOpen] = useState<Record<string, boolean>>({});
-  const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "done" | "email" | "error">("idle");
+  const [emailDraft, setEmailDraft] = useState("");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -23,6 +24,25 @@ export default function CommercialForm() {
     setError("");
     fd.append("help", help); fd.append("looking", looking); fd.append("sites", sites);
     setState("sending");
+    // With no webhook there is nowhere to send to, so offer a pre-filled email instead of claiming it was received.
+    if (!process.env.NEXT_PUBLIC_FORM_WEBHOOK) {
+      const value = (key: string) => String(fd.get(key) || "").trim() || "Not provided";
+      const body = [
+        `Help needed with: ${help}`,
+        `Looking for: ${looking}`,
+        `Properties or sites: ${sites}`,
+        `Location: ${value("where")}`,
+        `Name: ${value("name")}`,
+        `Company: ${value("company")}`,
+        `Phone: ${value("phone")}`,
+        `Email: ${value("email")}`,
+        `Preferred callback: ${callback || "Not specified"}`,
+        `Details: ${value("message")}`,
+      ].join("\n");
+      setEmailDraft(`mailto:${CONTACT.email}?subject=${encodeURIComponent("Kali Construction commercial enquiry")}&body=${encodeURIComponent(body)}`);
+      setState("email");
+      return;
+    }
     setState((await submitForm("commercial", fd)) ? "done" : "error");
   }
 
@@ -32,6 +52,16 @@ export default function CommercialForm() {
         <div className="check-pop" style={{ width: 56, height: 56, borderRadius: 9999, background: "var(--lime)", border: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 24, marginBottom: 16 }}>✓</div>
         <h3 className="hd tight" style={{ fontSize: 24, marginBottom: 8 }}>Enquiry received.</h3>
         <p style={{ color: "var(--graphite)", fontSize: 15 }}>We’ll be in touch during your preferred callback time.</p>
+      </div>
+    );
+  }
+
+  if (state === "email") {
+    return (
+      <div className="card-white quote-success" role="status">
+        <h3 className="hd tight quote-email-title">Your email draft is ready.</h3>
+        <p className="quote-email-copy">Open the draft, check the details and press send to make your enquiry. If you want to include photos or documents, attach them in your email app.</p>
+        <a href={emailDraft} className="btn-filled full quote-submit">Open email draft →</a>
       </div>
     );
   }
