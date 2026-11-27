@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
    "How it works" illustrations: one lime icon tile per step, one simple motion each.
    Plays when scrolled into view. With reduced motion the finished state shows and nothing moves.
    01 START HERE   phone with signal arcs pulsing (someone getting in touch)
-   02 THE PLAN     clipboard with its tick drawn (the plan confirmed)
+   02 THE PLAN     clipboard turning full circle (the plan being worked through)
    03 HANDLED      circle and tick drawn (job complete)
 ------------------------------------------------------------------- */
 
@@ -58,11 +58,11 @@ export function ArtCall({ play }: { play: boolean }) {
 /* 02. The plan is confirmed. */
 export function ArtStatus({ play }: { play: boolean }) {
   return (
-    <Frame play={play} label="A clipboard with the plan ticked off">
-      <g {...ICON}>
+    <Frame play={play} label="A clipboard with the plan">
+      <g {...ICON} className="t-spin" style={BOX}>
         <rect x="8" y="2" width="8" height="4" rx="1" />
         <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
-        <path d="m9 14 2 2 4-4" className="t-draw" style={{ "--len": 8 } as React.CSSProperties} />
+        <path d="m9 14 2 2 4-4" />
       </g>
     </Frame>
   );

@@ -74,8 +74,8 @@ h1, h2, h3 { margin: 0; }
 .dark { background: var(--ink); color: var(--white); border-radius: var(--radius-card); }
 .lift { transition: transform .2s ease, box-shadow .2s ease; }
 .lift:hover { transform: translateY(-5px); }
-.badge-outline { display: inline-flex; align-items: center; border: 1px solid var(--ink); border-radius: 9999px; padding: 5px 14px; font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
-.num-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 28px; padding: 0 12px; border: 1px solid var(--ink); border-radius: 9999px; font-size: 12px; font-weight: 600; background: var(--white); }
+.badge-outline { display: inline-flex; align-items: center; background: var(--lime-soft); border: 1px solid var(--ink); border-radius: 9999px; padding: 5px 14px; font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.num-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 28px; padding: 0 12px; border: 1px solid var(--ink); border-radius: 9999px; font-size: 12px; font-weight: 600; background: var(--lime-soft); }
 .icon-wrap { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0; background: var(--sand-card); border: 1px solid var(--ink); color: var(--ink); transition: transform .2s ease; }
 .lift:hover .icon-wrap { transform: scale(1.08) rotate(-4deg); }
 .chip { background: var(--sand-soft); border: 1px solid var(--keyline); color: var(--graphite); font-size: 12px; font-weight: 600; border-radius: 9999px; padding: 8px 16px; cursor: pointer; transition: background .15s, color .15s; }
@@ -141,7 +141,7 @@ select.field option { color: var(--ink); }
 
 /* Commercial form grids: columns collapse on small screens so option labels are never clipped */
 .opt-grid { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 10px; }
-.opt-grid .opt { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.opt-grid .opt { min-width: 0; overflow-wrap: break-word; }
 .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
 
 /* Grids */
@@ -224,6 +224,8 @@ select.field option { color: var(--ink); }
 .art-svg.play .t-wave { animation: t-wave 1.6s ease-in-out infinite; }
 .art-svg.play .t-wave.w2 { animation-delay: .35s; }
 .art-svg.play .t-draw { animation: t-draw 4s ease-in-out infinite; }
+@keyframes t-spin { 0%, 15% { transform: rotate(0deg); } 65%, 100% { transform: rotate(360deg); } }
+.art-svg.play .t-spin { animation: t-spin 3.6s ease-in-out infinite; }
 .art-svg.play .t-draw-late { animation-delay: .5s; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -256,10 +258,10 @@ select.field option { color: var(--ink); }
 
 /* ---- About page (scoped with .about-*) ---- */
 .about-sec { padding-top: 0; padding-bottom: 88px; }
-.about-sec:first-of-type { padding-top: 72px; }
-.about-intro { max-width: 720px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.about-intro h1 { font-size: clamp(2.4rem, 6vw, 4rem); margin-bottom: 6px; }
-.about-intro-p { color: var(--graphite); font-size: 17px; line-height: 1.7; }
+.about-sec:first-of-type { padding-top: 80px; }
+.about-intro { text-align: left; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.about-intro h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 2px; }
+.about-intro-p { color: var(--graphite); font-size: 17px; line-height: 1.7; max-width: 720px; }
 .about-intro-p:first-of-type { color: var(--ink); font-size: 19px; font-weight: 500; }
 .about-h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); margin-bottom: 32px; }
 /* Dark band: splits the page so light and dark sections alternate (intro light, why us dark, who we work with light, CTA dark) */
@@ -267,6 +269,7 @@ select.field option { color: var(--ink); }
 .about-band .eyebrow { color: var(--stone-on-dark); }
 .about-band .about-h2 { color: var(--white); }
 .about-band + .about-sec { padding-top: 72px; }
+.about-band .about-sec { padding-top: 0; }
 .about-sub { color: var(--graphite); font-size: 16px; line-height: 1.65; max-width: 620px; margin-bottom: 32px; }
 .about-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .about-card { padding: 24px; display: flex; flex-direction: column; gap: 16px; height: 100%; }
@@ -375,4 +378,10 @@ select.field option { color: var(--ink); }
 @media (max-width: 400px) {
   .hero h1 { font-size: 2.4rem; }
   .perk-nav-wrap { padding: 0 8px; }
+}
+
+/* Phones: long option labels get a full-width row each; short number options stay two across */
+@media (max-width: 520px) {
+  .opt-grid { grid-template-columns: minmax(0, 1fr); }
+  .opt-grid.short { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

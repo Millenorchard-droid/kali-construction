@@ -38,7 +38,7 @@ export default function CommercialForm() {
   const group = (label: string, opts: readonly string[], val: string, set: (v: string) => void, cols: number) => (
     <div style={{ marginBottom: 24 }}>
       <p className="field-label">{label}</p>
-      <div className="opt-grid" style={{ "--cols": cols } as React.CSSProperties}>
+      <div className={`opt-grid${opts.every((o) => o.length <= 5) ? " short" : ""}`} style={{ "--cols": cols } as React.CSSProperties}>
         {opts.map((o) => <button type="button" key={o} className={`opt${val === o ? " active" : ""}`} onClick={() => set(o)}>{o}</button>)}
       </div>
     </div>
