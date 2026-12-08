@@ -27,7 +27,7 @@
 }
 
 /* square everything */
-[data-concept="2"] :is(.btn-filled, .btn-outline, .nav-cta, .opt, .chip, .field, .badge-outline, .num-pill, .icon-wrap, .symptom-btn, .toggle-track, .toggle-btn, .contact-card, .acc-item, .field-label-accent, .stat-box) { border-radius: 2px !important; }
+[data-concept="2"] :is(.btn-filled, .btn-outline, .nav-cta, .opt, .chip, .field, .badge-outline, .num-pill, .icon-wrap, .symptom-btn, .toggle-track, .toggle-btn, .contact-card, .acc-item, .field-label-accent) { border-radius: 2px !important; }
 [data-concept="2"] .hd { font-weight: 800; }
 [data-concept="2"] :is(.section > .hd, .about-h2, .final-cta h2, .faq-section h2, .about-intro h1) { text-transform: uppercase; }
 [data-concept="2"] :is(.btn-filled, .btn-outline, .nav-cta) { text-transform: uppercase; letter-spacing: .08em; font-size: 12px !important; font-weight: 700; }
@@ -65,21 +65,13 @@
 [data-concept="2"] .symptom-btn.active { background: var(--ink); border-color: var(--ink); color: var(--lime); }
 [data-concept="2"] .opt.active, [data-concept="2"] .chip.active { background: var(--ink); border-color: var(--ink); color: var(--lime); }
 
-/* statistics: dark band, huge numerals, vertical rules */
-[data-concept="2"] .stats-section { max-width: none; background: var(--ink-2); padding-left: max(20px, calc((100% - 1160px) / 2)); padding-right: max(20px, calc((100% - 1160px) / 2)); }
-[data-concept="2"] .stats-section h2 { color: var(--on-dark); text-align: left !important; }
-[data-concept="2"] .stats-row { gap: 0 !important; }
-[data-concept="2"] .stat-box { background: transparent !important; border: 0 !important; border-left: 2px solid var(--keyline-dark) !important; text-align: left !important; padding: 8px 24px !important; }
-[data-concept="2"] .stat-box > p:first-child { color: var(--on-dark); font-size: clamp(3rem, 6vw, 5rem) !important; }
-[data-concept="2"] .stat-box:first-child > p:first-child { color: var(--lime); }
-[data-concept="2"] .stat-box > p:last-child { color: var(--on-dark-muted) !important; }
 
 /* how it works: dark slabs */
 [data-concept="2"] .hiw { gap: 4px; }
 [data-concept="2"] .hiw-row, [data-concept="2"] .hiw-card { background: var(--ink-2); border: 0; --sand-card: #191D1A; }
 [data-concept="2"] :is(.hiw-row, .hiw-card) .hd { color: var(--on-dark); }
 [data-concept="2"] :is(.hiw-body, .hiw-card-body) { color: var(--on-dark-muted); }
-[data-concept="2"] .hiw-row .btn-ghost { color: var(--lime); border-bottom-color: var(--lime); }
+[data-concept="2"] .hiw-card .btn-ghost { color: var(--lime); border-bottom-color: var(--lime); }
 [data-concept="2"] :is(.hiw-row, .hiw-card) .num-pill { background: var(--lime); border-color: var(--lime); font-weight: 800; }
 [data-concept="2"] .art-svg > rect { rx: 0; }
 
@@ -130,6 +122,5 @@
   [data-concept="2"] .hero-actions .btn-filled, [data-concept="2"] .hero-actions .btn-outline { max-width: none; }
   [data-concept="2"] .nav-logo { font-size: 22px; }
   [data-concept="2"] .nav-cta { font-size: 10px !important; padding: 10px 10px; }
-  [data-concept="2"] .stat-box { min-width: 50% !important; margin-bottom: 20px; }
   [data-concept="2"] .t-photo { aspect-ratio: 5 / 4; }
 }

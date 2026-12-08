@@ -1,10 +1,9 @@
 import Link from "@/components/SiteLink";
 import Picker from "@/components/Picker";
-import Counter from "@/components/Counter";
 import HowItWorks from "@/components/HowItWorks";
 import TestimonialCard from "@/components/TestimonialCard";
 import Faq from "@/components/Faq";
-import { CONTACT, HOME_TESTIMONIAL_INDEXES, TESTIMONIALS, STATS } from "@/lib/content";
+import { CONTACT, HOME_TESTIMONIAL_INDEXES, TESTIMONIALS } from "@/lib/content";
 
 export default function Home() {
   return (
@@ -23,28 +22,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Numbers */}
-      <section className="section stats-section">
-        <h2 className="hd tight" style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)", textAlign: "center", marginBottom: 48 }}>Numbers that don&apos;t lie.</h2>
-        <div className="stats-row" style={{ display: "flex", gap: 16, flexWrap: "wrap", justifyContent: "center" }}>
-          {STATS.map((s) => (
-            <div key={s.label} className="stat-box" style={{ background: "var(--sand-soft)", border: "1px solid var(--line)", borderRadius: 24, padding: "40px 24px", flex: "1 1 0", minWidth: 200, textAlign: "center" }}>
-              {"text" in s && s.text ? (
-                <p className="hd tight" style={{ fontSize: 48, lineHeight: 1, margin: 0 }}>{s.text}</p>
-              ) : (
-                <Counter from={s.from as number} to={s.to as number} prefix={s.prefix} suffix={s.suffix} />
-              )}
-              <p style={{ fontSize: 12, fontWeight: 500, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--graphite)", marginTop: 16, marginBottom: 0 }}>{s.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* How it works (Point 6: approved card layout, same wording as Services) */}
       <section className="hiw-section">
         <div className="section">
           <p className="eyebrow" style={{ marginBottom: 12 }}>How it works</p>
-          <h2 className="hd tight" style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)", marginBottom: 48 }}>Simple from start to finish.</h2>
+          <h2 className="hd tight" style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)", marginBottom: 28 }}>Simple from start to finish.</h2>
           <HowItWorks />
         </div>
       </section>

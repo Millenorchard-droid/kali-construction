@@ -56,14 +56,6 @@ export const HOME_PICKER = {
   ],
 } as const;
 
-// Point 1: counters. `from` -> `to`, prefix/suffix wrap the number.
-export const STATS = [
-  { from: null, to: null, prefix: "", suffix: "", text: "FREE", label: "TO REQUEST A QUOTE" },
-  { from: 1, to: 24, prefix: "", suffix: "H", label: "WE’LL GET BACK TO YOU" },
-  { from: 50, to: 0, prefix: "", suffix: "", label: "JOBS TOO SMALL" },
-  { from: null, to: null, prefix: "", suffix: "", text: "UK", label: "COVERAGE BEYOND LONDON" },
-] as const;
-
 // Point 6: single approved wording, used on Home and Services.
 export const STEPS = [
   { n: "01", title: "START HERE", body: "Bring us what you’ve got. A problem, a plan or something you simply want changed.", cta: "Book a callout →", href: "/quote", icon: "phone" },

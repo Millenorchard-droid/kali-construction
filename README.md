@@ -6,10 +6,9 @@ Next.js 14, TypeScript. Run with `npm install` then `npm run dev`.
 - `lib/content.ts` holds all copy, reviews, FAQs and company details. Edit wording here.
 - `app/globals.css` holds the design system. The palette (charcoal, cream, off-white and lime yellow) is defined once in `:root`.
 - `components/FinalCta.tsx` is the single CTA layout used on Services, Commercial, About Us and Testimonials.
-- `components/Counter.tsx` is the homepage counting animation (FREE shown as text, 24H up from 1, 50 down to 0).
 
 ## Checklist status (22 October 2026 master list)
-1. Counter animation: done.
+1. Counter animation: removed with the numbers section (December 2026).
 2. About Us: five sections built. Section 4 (Company Information) stays hidden in production until `COMPANY` in `lib/content.ts` is filled in. Confirm the Gas Safe wording before publishing.
 3. Our Work: page removed.
 4. Testimonials: homepage and Testimonials page share one card component and link through. All names, quotes and photos are sample content (one footnote on the Testimonials page, controlled by `SHOW_PLACEHOLDER_LABELS`). Replace with genuine testimonials and photos before launch, then set the flag to false. /reviews redirects to /testimonials.

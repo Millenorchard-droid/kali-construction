@@ -75,7 +75,7 @@ export default function CommercialForm() {
       </button>
       <div id={`${id}-panel`} role="region" aria-labelledby={`${id}-btn`} className="acc-panel" hidden={!open[id]}>
         <div className={`opt-grid${opts.every((o) => o.length <= 5) ? " short" : ""}`} style={{ "--cols": cols } as React.CSSProperties}>
-          {opts.map((o) => <button type="button" key={o} className={`opt${val === o ? " active" : ""}`} aria-pressed={val === o} onClick={() => set(o)}>{o}</button>)}
+          {opts.map((o) => <button type="button" key={o} className={`opt${val === o ? " active" : ""}`} aria-pressed={val === o} onClick={() => { set(o); setOpen((s) => ({ ...s, [id]: false })); document.getElementById(`${id}-btn`)?.focus(); }}>{o}</button>)}
         </div>
       </div>
     </div>
