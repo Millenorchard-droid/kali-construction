@@ -55,7 +55,7 @@ export default function Home() {
           <h2 className="hd tight" style={{ color: "var(--on-dark)", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", textTransform: "uppercase", marginBottom: 32 }}>Get started</h2>
           <div className="grid-3">
             <div className="contact-card">
-              <p className="eyebrow" style={{ color: "var(--stone-on-dark)", marginBottom: 12 }}>CALL US</p>
+              <p className="eyebrow" style={{ color: "var(--on-dark-muted)", marginBottom: 12 }}>CALL US</p>
               <p style={{ fontWeight: 600, fontSize: 16, lineHeight: 1.35, marginBottom: 20 }}>Let&rsquo;s talk about your job.</p>
               <a href={CONTACT.phoneHref} className="btn-outline" style={{ fontSize: 13, padding: "10px 16px" }}>Call {CONTACT.phoneDisplay}</a>
             </div>
@@ -65,7 +65,7 @@ export default function Home() {
               <a href={CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-filled" style={{ fontSize: 13, padding: "10px 16px", borderColor: "var(--lime)" }}>Message on WhatsApp →</a>
             </div>
             <div className="contact-card">
-              <p className="eyebrow" style={{ color: "var(--stone-on-dark)", marginBottom: 12 }}>EMAIL US</p>
+              <p className="eyebrow" style={{ color: "var(--on-dark-muted)", marginBottom: 12 }}>EMAIL US</p>
               <p style={{ fontWeight: 600, fontSize: 16, lineHeight: 1.35, marginBottom: 20 }}>Drop us an email with the details.</p>
               <a href={`mailto:${CONTACT.email}`} className="btn-outline" style={{ fontSize: 13, padding: "10px 16px" }}>Email our team</a>
             </div>
