@@ -9,7 +9,7 @@ import { conceptBase } from "@/lib/concepts";
 export default function SiteLink({ href, ...props }: Omit<ComponentProps<typeof NextLink>, "href"> & { href: string }) {
   const base = conceptBase(usePathname());
   let to = href;
-  if (base && href.startsWith("/")) {
+  if (base && href.startsWith("/") && !href.startsWith("/services/") && href !== "/privacy") {
     if (href === "/") to = base;
     else if (href.startsWith("/#")) to = base + href.slice(1);
     else to = base + href;

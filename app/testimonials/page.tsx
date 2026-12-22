@@ -1,7 +1,8 @@
 import TestimonialsClient from "@/components/TestimonialsClient";
 import FinalCta from "@/components/FinalCta";
+import { TESTIMONIALS_ARE_GENUINE } from "@/lib/content";
 
-export const metadata = { title: "Testimonials | Kali Construction" };
+export const metadata = { title: "Testimonials | Kali Construction", description: "What customers say about Kali Construction.", alternates: { canonical: "/testimonials" }, ...(TESTIMONIALS_ARE_GENUINE ? {} : { robots: { index: false, follow: true } }) };
 
 export default function Testimonials() {
   return (

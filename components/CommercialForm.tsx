@@ -6,9 +6,9 @@ import ChoiceAccordion from "@/components/ChoiceAccordion";
 import { submitForm } from "@/lib/submit";
 
 export default function CommercialForm() {
-  const [help, setHelp] = useState(COMMERCIAL_OPTIONS.help[0]);
-  const [looking, setLooking] = useState(COMMERCIAL_OPTIONS.looking[0]);
-  const [sites, setSites] = useState(COMMERCIAL_OPTIONS.sites[0]);
+  const [help, setHelp] = useState("");
+  const [looking, setLooking] = useState("");
+  const [sites, setSites] = useState("");
   const [error, setError] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done" | "email" | "error">("idle");
   const [emailDraft, setEmailDraft] = useState("");
@@ -23,13 +23,16 @@ export default function CommercialForm() {
     setError("");
     fd.append("help", help); fd.append("looking", looking); fd.append("sites", sites);
     setState("sending");
-    // With no webhook there is nowhere to send to, so offer a pre-filled email instead of claiming it was received.
-    if (!process.env.NEXT_PUBLIC_FORM_WEBHOOK) {
+    const result = await submitForm("commercial", fd);
+    if (result.status === "sent") return setState("done");
+    if (result.status === "error") { setError(result.message); return setState("error"); }
+    // No delivery service yet, so offer a pre-filled email instead of claiming it was received.
+    {
       const value = (key: string) => String(fd.get(key) || "").trim() || "Not provided";
       const body = [
-        `Help needed with: ${help}`,
-        `Looking for: ${looking}`,
-        `Properties or sites: ${sites}`,
+        `Help needed with: ${help || "Not specified"}`,
+        `Looking for: ${looking || "Not specified"}`,
+        `Properties or sites: ${sites || "Not specified"}`,
         `Location: ${value("where")}`,
         `Name: ${value("name")}`,
         `Company: ${value("company")}`,
@@ -39,9 +42,7 @@ export default function CommercialForm() {
       ].join("\n");
       setEmailDraft(`mailto:${CONTACT.email}?subject=${encodeURIComponent("Kali Construction commercial enquiry")}&body=${encodeURIComponent(body)}`);
       setState("email");
-      return;
     }
-    setState((await submitForm("commercial", fd)) ? "done" : "error");
   }
 
   if (state === "done") {
@@ -66,9 +67,10 @@ export default function CommercialForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate className="card-white commercial-form" style={{ padding: 28 }}>
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
       <div className="acc">
-        <ChoiceAccordion id="c-help" label="What can we help you with?" options={COMMERCIAL_OPTIONS.help} value={help} onChange={setHelp} cols={4} />
-        <ChoiceAccordion id="c-looking" label="What are you looking for?" options={COMMERCIAL_OPTIONS.looking} value={looking} onChange={setLooking} cols={3} />
+        <ChoiceAccordion id="c-help" label="What can we help you with?" options={COMMERCIAL_OPTIONS.help} value={help} onChange={setHelp} placeholder="Choose a service" cols={4} />
+        <ChoiceAccordion id="c-looking" label="What are you looking for?" options={COMMERCIAL_OPTIONS.looking} value={looking} onChange={setLooking} placeholder="Choose an option" cols={3} />
         <ChoiceAccordion id="c-sites" label="How many properties or sites is this for?" options={COMMERCIAL_OPTIONS.sites} value={sites} onChange={setSites} cols={4} />
       </div>
       <div style={{ marginBottom: 16 }}>

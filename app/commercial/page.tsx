@@ -2,7 +2,7 @@ import CommercialForm from "@/components/CommercialForm";
 import IconTile from "@/components/Icon";
 import FinalCta from "@/components/FinalCta";
 
-export const metadata = { title: "Commercial | Kali Construction" };
+export const metadata = { title: "Commercial Property Maintenance London | Kali Construction", description: "Repairs, maintenance and property works for landlords, agents and businesses across London, with one point of contact.", alternates: { canonical: "/commercial" } };
 
 const POINTS = [
   { icon: "building", title: "Repairs & Property Works", body: "Day-to-day repairs, maintenance and planned works across your properties, from smaller jobs to larger improvements." },

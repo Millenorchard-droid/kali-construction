@@ -89,6 +89,10 @@ export const FAQS = [
 export type Testimonial = { quote: string; name: string; place: string; project: string; category: string; image?: string };
 
 // Sample content until Nelly supplies genuine testimonials and project photos. See SHOW_PLACEHOLDER_LABELS.
+// Set true only when every testimonial below is a real customer, quoted with permission.
+export const TESTIMONIALS_ARE_GENUINE = false;
+export const SAMPLE_REVIEW_NOTE = "Sample reviews shown to illustrate the layout. They are not from real customers.";
+
 export const TESTIMONIAL_FILTERS = ["All", "Repairs & Maintenance", "Kitchens & Bathrooms", "Renovations", "Property Maintenance", "Commercial"];
 
 export const TESTIMONIALS: Testimonial[] = [

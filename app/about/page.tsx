@@ -3,7 +3,7 @@ import FinalCta from "@/components/FinalCta";
 import Reveal from "@/components/Reveal";
 import { COMPANY, SHOW_PLACEHOLDER_LABELS } from "@/lib/content";
 
-export const metadata = { title: "About Us | Kali Construction" };
+export const metadata = { title: "About Us | Kali Construction", description: "Who Kali Construction are and how we manage property work for homeowners, landlords and businesses across London.", alternates: { canonical: "/about" } };
 
 // Four sections, in order: 1 Introduction, 2 Trust boxes, 3 Who we work with, 4 Company information.
 // Edit copy here. Company details and certifications live in lib/content.ts and are never published unverified.

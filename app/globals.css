@@ -31,7 +31,7 @@
 
   --radius-card: 28px;
   --radius-inner: 18px;
-  --font-head: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-head: "Montserrat Variable", "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Figtree Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
@@ -119,7 +119,7 @@ h1, h2, h3 { margin: 0; }
 .toggle-btn { border: none; background: transparent; padding: 9px 18px; border-radius: 9999px; font-size: 13px; font-weight: 600; color: var(--graphite); cursor: pointer; transition: all .15s; }
 .toggle-btn.active { background: var(--lime-soft); color: var(--ink); box-shadow: inset 0 0 0 1px var(--selected-border); }
 .symptom-btn { text-align: left; width: 100%; background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 14px 14px; font-size: 14px; font-weight: 500; cursor: pointer; color: var(--ink); transition: all .15s; min-height: 76px; }
-.symptom-btn:hover { border-color: var(--ink); }
+@media (hover: hover) { .symptom-btn:hover { border-color: var(--ink); } }
 .symptom-btn.active, .symptom-btn.active:hover { background: var(--lime-soft); border-color: var(--selected-border); }
 
 /* Forms */
@@ -133,7 +133,9 @@ select.field option { color: var(--ink); }
 /* Quote page dropdown headers: charcoal on a lime highlight (lime text alone was unreadable on off-white) */
 .field-label-accent { display: table; background: var(--lime-soft); color: var(--ink); border-radius: 9999px; padding: 5px 12px; }
 .opt { border: 1px solid var(--line); background: var(--white); border-radius: 14px; padding: 12px 14px; font-size: 13px; font-weight: 500; cursor: pointer; text-align: center; color: var(--ink); transition: all .15s; }
-.opt:hover { border-color: var(--ink); }
+@media (hover: hover) { .opt:hover { border-color: var(--ink); } }
+.opt, .acc-btn, .symptom-btn { -webkit-tap-highlight-color: transparent; }
+.opt:focus:not(:focus-visible), .acc-btn:focus:not(:focus-visible) { outline: none; }
 .opt.active, .opt.active:hover { background: var(--lime-soft); border-color: var(--selected-border); }
 
 /* Commercial accordion. The border is always 2px, only its colour changes, so nothing shifts. */
@@ -255,7 +257,7 @@ select.field option { color: var(--ink); }
 @media (max-width: 620px) { .t-grid { column-count: 1; } .t-grid-4 { grid-template-columns: 1fr; } }
 
 /* ---- About page (scoped with .about-*) ---- */
-.about-sec { padding-top: 0; padding-bottom: 88px; }
+.about-sec { padding-top: 0; padding-bottom: 56px; }
 .about-sec:first-of-type:has(.about-intro) { padding-bottom: 48px; }
 .about-sec:first-of-type { padding-top: 80px; }
 .about-intro { max-width: 720px; margin: 0 auto; text-align: left; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
@@ -268,8 +270,8 @@ select.field option { color: var(--ink); }
 .about-band { background: var(--ink); padding-top: 56px; }
 .about-band .eyebrow { color: var(--stone-on-dark); }
 .about-band .about-h2 { color: var(--white); }
-.about-band + .about-sec { padding-top: 72px; }
-.about-band .about-sec { padding-top: 0; }
+.about-band + .about-sec { padding-top: 56px; }
+.about-band .about-sec, .about-band .about-sec:first-of-type { padding-top: 0; }
 .about-sub { color: var(--graphite); font-size: 16px; line-height: 1.65; max-width: 620px; margin-bottom: 32px; }
 .about-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .about-card { padding: 24px; display: flex; flex-direction: column; gap: 16px; height: 100%; }
@@ -325,7 +327,8 @@ select.field option { color: var(--ink); }
   .about-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
 }
 @media (max-width: 720px) {
-  .about-sec { padding-bottom: 64px; }
+  .about-sec { padding-bottom: 40px; }
+  .about-band + .about-sec { padding-top: 40px; }
   .about-sec:first-of-type { padding-top: 48px; }
   .about-sec:first-of-type:has(.about-intro) { padding-bottom: 36px; }
   .about-band { padding-top: 40px; }
@@ -420,3 +423,22 @@ select.field option { color: var(--ink); }
   body:has(input:focus, textarea:focus, select:focus) .whatsapp-float { opacity: 0; pointer-events: none; transform: scale(.8); }
   .whatsapp-float { transition: opacity .2s ease, transform .2s ease; }
 }
+
+/* ---- Service pages and notes ---- */
+.svc-intro { color: var(--graphite); font-size: 17px; line-height: 1.7; max-width: 680px; }
+.svc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.svc-card { padding: 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.svc-card h2 { font-size: 22px; }
+.svc-card ul { margin: 0; padding-left: 18px; line-height: 1.9; font-size: 15px; }
+.svc-card p { color: var(--graphite); font-size: 14px; }
+.svc-h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin-bottom: 28px; }
+.svc-faq { border-top: 1px solid var(--line); padding: 20px 0; }
+.svc-faq h3 { font-size: 17px; margin: 0 0 8px; }
+.svc-faq p { color: var(--graphite); font-size: 15px; line-height: 1.7; max-width: 720px; }
+.svc-guide { padding-bottom: 56px; }
+.svc-guide .eyebrow { margin-bottom: 14px; }
+.svc-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.svc-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 9999px; background: var(--white); font-size: 14px; }
+.sample-note { text-align: center; color: var(--graphite); font-size: 13px; margin-top: 20px; }
+.footer-legal a { text-decoration: underline; }
+@media (max-width: 768px) { .svc-cols { grid-template-columns: 1fr; gap: 16px; } .footer-legal a { display: inline-block; padding: 10px 0; } }

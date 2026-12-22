@@ -1,7 +1,7 @@
 import QuoteForm from "@/components/QuoteForm";
 import { serviceFromSlug } from "@/lib/content";
 
-export const metadata = { title: "Request a Quote | Kali Construction" };
+export const metadata = { title: "Request a Free Quote | Kali Construction", description: "Request a free quote for property repairs, maintenance or building work in London. We get back to you within 24 hours.", alternates: { canonical: "/quote" } };
 
 // A service "Book" button links here with ?service=<slug>, which preselects that service.
 // Any other route to this page leaves the service unselected.

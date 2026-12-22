@@ -3,7 +3,9 @@ import Picker from "@/components/Picker";
 import HowItWorks from "@/components/HowItWorks";
 import TestimonialCard from "@/components/TestimonialCard";
 import Faq from "@/components/Faq";
-import { CONTACT, HOME_TESTIMONIAL_INDEXES, TESTIMONIALS } from "@/lib/content";
+import { CONTACT, HOME_TESTIMONIAL_INDEXES, TESTIMONIALS, TESTIMONIALS_ARE_GENUINE, SAMPLE_REVIEW_NOTE } from "@/lib/content";
+
+export const metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
@@ -44,6 +46,7 @@ export default function Home() {
             <TestimonialCard key={i} t={TESTIMONIALS[i]} />
           ))}
         </div>
+        {!TESTIMONIALS_ARE_GENUINE && <p className="sample-note">{SAMPLE_REVIEW_NOTE}</p>}
         <div style={{ textAlign: "center", marginTop: 40 }}>
           <Link href="/testimonials" className="btn-ghost">Read all testimonials →</Link>
         </div>

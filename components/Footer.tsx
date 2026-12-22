@@ -13,11 +13,11 @@ export default function Footer() {
           <div>
             <h4>Services</h4>
             <ul>
-              <li><Link href="/services">Repairs &amp; Maintenance</Link></li>
-              <li><Link href="/services">Kitchens &amp; Bathrooms</Link></li>
-              <li><Link href="/services">Renovations</Link></li>
-              <li><Link href="/services">Extensions</Link></li>
-              <li><Link href="/services">Plumbing &amp; Heating</Link></li>
+              <li><Link href="/services/repairs-and-maintenance">Repairs &amp; Maintenance</Link></li>
+              <li><Link href="/services/kitchen-fitting">Kitchens &amp; Bathrooms</Link></li>
+              <li><Link href="/services/renovations-and-refurbishments">Renovations</Link></li>
+              <li><Link href="/services/extensions">Extensions</Link></li>
+              <li><Link href="/services/plumbing-and-heating">Plumbing &amp; Heating</Link></li>
               <li><Link href="/services" className="accent">View All →</Link></li>
             </ul>
           </div>
@@ -47,7 +47,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer-legal">
-          © 2026 Kali Construction Ltd. | Privacy Policy · Terms &amp; Conditions · Cookie Policy
+          © 2026 Kali Construction Ltd. | <Link href="/privacy">Privacy Policy</Link>
         </div>
       </div>
     </footer>

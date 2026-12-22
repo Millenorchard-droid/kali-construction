@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import TestimonialCard from "@/components/TestimonialCard";
-import { TESTIMONIALS, TESTIMONIAL_FILTERS } from "@/lib/content";
+import { TESTIMONIALS, TESTIMONIAL_FILTERS, TESTIMONIALS_ARE_GENUINE, SAMPLE_REVIEW_NOTE } from "@/lib/content";
 
 export default function TestimonialsClient() {
   const [filter, setFilter] = useState("All");
@@ -28,6 +28,7 @@ export default function TestimonialsClient() {
       <div className="t-grid">
         {list.map((t) => <TestimonialCard key={t.name + t.place} t={t} />)}
       </div>
+      {!TESTIMONIALS_ARE_GENUINE && <p className="sample-note">{SAMPLE_REVIEW_NOTE}</p>}
       </section>
     </>
   );

@@ -19,4 +19,10 @@ Next.js 14, TypeScript. Run with `npm install` then `npm run dev`.
 10. All four CTAs use the approved wording and layout.
 
 ## Forms
-Set `NEXT_PUBLIC_FORM_WEBHOOK` to an n8n webhook URL to deliver quote and commercial enquiries. Without it the forms complete on screen but send nothing.
+Both forms post to `app/api/enquiry/route.ts`. Set in Vercel: `RESEND_API_KEY` and `ENQUIRY_FROM` (sender on a domain verified in Resend), optionally `ENQUIRY_TO` and `ENQUIRY_WEBHOOK_URL` (n8n). With nothing set, the forms offer a pre-filled email.
+
+## Going live on a domain
+1. Vercel project, Settings, Domains: add the domain. At the registrar change only the records Vercel shows. **Do not touch MX or TXT records: email runs on Microsoft 365.**
+2. Set `NEXT_PUBLIC_SITE_URL` (for example https://www.kaliconstruction.co.uk) and redeploy. Until it is set every page is noindex.
+3. Submit `/sitemap.xml` in Google Search Console and create the Google Business Profile.
+4. Replace sample testimonials, then set `TESTIMONIALS_ARE_GENUINE = true` in `lib/content.ts`.

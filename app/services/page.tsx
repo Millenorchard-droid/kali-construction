@@ -4,7 +4,7 @@ import StepCards from "@/components/StepCards";
 import FinalCta from "@/components/FinalCta";
 import { SERVICES, serviceSlug } from "@/lib/content";
 
-export const metadata = { title: "Services | Kali Construction" };
+export const metadata = { title: "Property Services in London: Repairs to Extensions | Kali Construction", description: "Plumbing, electrics, kitchens, bathrooms, decorating, flooring, extensions and loft conversions in London and surrounding areas.", alternates: { canonical: "/services" } };
 
 export default function Services() {
   return (
@@ -32,6 +32,13 @@ export default function Services() {
           ))}
         </div>
       </section>
+
+      <nav className="wrap svc-guide" aria-label="Service guides">
+        <p className="eyebrow">MORE ABOUT EACH SERVICE</p>
+        <ul className="svc-links">
+          {SERVICES.map((s) => <li key={s.title}><Link href={`/services/${serviceSlug(s.title)}`}>{s.title}</Link></li>)}
+        </ul>
+      </nav>
 
       <section className="hiw-section">
         <div className="section">
