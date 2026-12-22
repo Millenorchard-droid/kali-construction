@@ -390,3 +390,33 @@ select.field option { color: var(--ink); }
 @media (min-width: 769px) and (max-width: 1000px) {
   .services-grid .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---- Mobile usability (phones only; desktop is unchanged) ---- */
+@media (max-width: 768px) {
+  /* thumb-sized controls: 44px minimum */
+  .nav-cta { min-height: 44px; display: inline-flex; align-items: center; }
+  .menu-btn { width: 44px; height: 44px; }
+  .nav-logo { display: inline-flex; align-items: center; min-height: 44px; }
+  .toggle-btn { min-height: 44px; }
+  .chip { min-height: 44px; font-size: 13px; padding: 10px 16px; }
+  .mobile-menu a { min-height: 44px; display: flex; align-items: center; }
+  /* text links keep their look but get a taller tap area */
+  .btn-ghost { position: relative; }
+  .btn-ghost::after { content: ""; position: absolute; inset: -12px -8px; }
+  .footer ul { gap: 2px; }
+  .footer li a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer li { display: flex; align-items: center; min-height: 44px; }
+  .footer-legal { padding-bottom: 88px; line-height: 1.7; }
+  /* readable small text */
+  .field-label { font-size: 13px; }
+  .t-meta { font-size: 13px; }
+  .hiw-card-body { font-size: 15px; }
+  .hiw-card-title { font-size: 19px; }
+  .hiw-cards { gap: 12px; }
+  .hiw-card { padding: 20px; }
+  /* WhatsApp button: smaller, and out of the way while typing in a form */
+  .whatsapp-float { width: 48px; height: 48px; bottom: 16px; right: 16px; }
+  .whatsapp-float svg { width: 22px; height: 22px; }
+  body:has(input:focus, textarea:focus, select:focus) .whatsapp-float { opacity: 0; pointer-events: none; transform: scale(.8); }
+  .whatsapp-float { transition: opacity .2s ease, transform .2s ease; }
+}
