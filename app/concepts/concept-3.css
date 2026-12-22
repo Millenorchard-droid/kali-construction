@@ -76,8 +76,6 @@
 [data-concept="3"] :is(.hiw-title, .hiw-card-title) { font-weight: 500; }
 [data-concept="3"] .hiw-row { --sand-card: #FFFFFF; }
 [data-concept="3"] .num-pill { background: transparent; border: 0; border-bottom: 4px solid var(--lime-strong); border-radius: 0; padding: 0 2px; min-width: 0; font-size: 15px; }
-[data-concept="3"] .art-svg > rect:first-child { rx: 0; }
-[data-concept="3"] .art-svg .t-tile { rx: 0; }
 
 /* service cards: one ruled grid */
 [data-concept="3"] .services-grid .grid-3 { gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }

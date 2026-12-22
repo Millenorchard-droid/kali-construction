@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { CALLBACK_TIMES, CONTACT, SERVICES } from "@/lib/content";
+import { CONTACT, SERVICES } from "@/lib/content";
+import ChoiceAccordion from "@/components/ChoiceAccordion";
 import { submitForm } from "@/lib/submit";
 
 type Errors = Partial<Record<"need" | "name" | "phone" | "email" | "postcode", string>>;
 
 export default function QuoteForm({ initialService = "" }: { initialService?: string }) {
   const [need, setNeed] = useState(initialService);
-  const [callback, setCallback] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "sending" | "done" | "email" | "error">("idle");
   const [emailDraft, setEmailDraft] = useState("");
@@ -33,7 +33,6 @@ export default function QuoteForm({ initialService = "" }: { initialService?: st
         `Email: ${String(fd.get("email") || "").trim()}`,
         `Postcode: ${String(fd.get("postcode") || "").trim()}`,
         `Work needed: ${need}`,
-        `Preferred callback: ${callback || "Not specified"}`,
         `Job details: ${String(fd.get("message") || "").trim() || "Not provided"}`,
       ].join("\n");
       setEmailDraft(`mailto:${CONTACT.email}?subject=${encodeURIComponent("Kali Construction quote request")}&body=${encodeURIComponent(body)}`);
@@ -48,7 +47,7 @@ export default function QuoteForm({ initialService = "" }: { initialService?: st
       <div className="card-white quote-success" role="status">
         <div className="check-pop" style={{ width: 56, height: 56, borderRadius: 9999, background: "var(--lime)", border: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 24, marginBottom: 16 }}>✓</div>
         <h3 className="hd tight" style={{ fontSize: 24, marginBottom: 8 }}>Thank you.</h3>
-        <p style={{ color: "var(--graphite)", fontSize: 15 }}>We’ve got your request and will be in touch during your preferred callback time.</p>
+        <p style={{ color: "var(--graphite)", fontSize: 15 }}>We’ve got your request and will be in touch within 24 hours.</p>
       </div>
     );
   }
@@ -65,13 +64,9 @@ export default function QuoteForm({ initialService = "" }: { initialService?: st
 
   return (
     <form onSubmit={onSubmit} noValidate className="card-white quote-form">
-      <div style={{ marginBottom: 24 }}>
-        <label className="field-label field-label-accent" htmlFor="q-service">What do you need help with?</label>
-        <select id="q-service" name="service" value={need} onChange={(e) => setNeed(e.target.value)} required aria-invalid={Boolean(errors.need)} aria-describedby={errors.need ? "q-service-error" : undefined} className={`field${need ? "" : " is-empty"}`}>
-          <option value="" disabled>Select a service</option>
-          {SERVICES.map((s) => <option key={s.title} value={s.title}>{s.title}</option>)}
-        </select>
-        {errors.need && <p id="q-service-error" className="field-error">{errors.need}</p>}
+      <div className="acc">
+        <ChoiceAccordion id="q-service" label="What do you need help with?" options={SERVICES.map((x) => x.title)} value={need} onChange={(v) => { setNeed(v); setErrors((e) => ({ ...e, need: undefined })); }} cols={3} placeholder="Select a service" error={errors.need} />
+        <input type="hidden" name="service" value={need} />
       </div>
 
       <div className="quote-fields">
@@ -81,13 +76,6 @@ export default function QuoteForm({ initialService = "" }: { initialService?: st
         <div><label className="field-label" htmlFor="q-post">Postcode</label><input id="q-post" name="postcode" autoComplete="postal-code" required aria-invalid={Boolean(errors.postcode)} aria-describedby={errors.postcode ? "q-post-error" : undefined} className="field" placeholder="HP9 1AA" />{errors.postcode && <p id="q-post-error" className="field-error">{errors.postcode}</p>}</div>
       </div>
 
-      <div style={{ marginBottom: 16 }}>
-        <label className="field-label field-label-accent" htmlFor="q-cb">Preferred Callback Time</label>
-        <select id="q-cb" name="callback" className={`field${callback ? "" : " is-empty"}`} value={callback} onChange={(e) => setCallback(e.target.value)}>
-          <option value="" disabled>Select a time</option>
-          {CALLBACK_TIMES.map((t) => <option key={t} value={t}>{t}</option>)}
-        </select>
-      </div>
       <div style={{ marginBottom: 16 }}>
         <label className="field-label" htmlFor="q-msg">Tell us about the job (optional)</label>
         <textarea id="q-msg" name="message" rows={4} className="field quote-message" placeholder="Tell us about the job..." />

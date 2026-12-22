@@ -73,7 +73,6 @@
 [data-concept="2"] :is(.hiw-body, .hiw-card-body) { color: var(--on-dark-muted); }
 [data-concept="2"] .hiw-card .btn-ghost { color: var(--lime); border-bottom-color: var(--lime); }
 [data-concept="2"] :is(.hiw-row, .hiw-card) .num-pill { background: var(--lime); border-color: var(--lime); font-weight: 800; }
-[data-concept="2"] .art-svg > rect { rx: 0; }
 
 /* service cards, icons */
 [data-concept="2"] .services-grid .grid-3, [data-concept="2"] .grid-3 { gap: 6px; }

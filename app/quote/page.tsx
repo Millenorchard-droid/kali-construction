@@ -23,7 +23,7 @@ export default function Quote({ searchParams }: { searchParams?: { service?: str
           </div>
           <h2 className="hd tight quote-next-title">We’ll review your request.</h2>
           <p className="quote-next-copy">
-            Send us the details and we’ll get in touch during your preferred callback time to discuss the job and what happens next.
+            Send us the details and we’ll get in touch to discuss the job and what happens next.
           </p>
         </div>
       </div>

@@ -10,11 +10,11 @@ export default function TestimonialsClient() {
 
   return (
     <>
-      {/* Header matches the Services page header: same container, left edge and spacing */}
-      <section className="section" style={{ paddingBottom: 48 }}>
+      {/* Centred title, per the agreed alignment table. Same container width and spacing as Services. */}
+      <section className="section" style={{ paddingBottom: 48, textAlign: "center" }}>
         <p className="eyebrow" style={{ marginBottom: 14 }}>TESTIMONIALS</p>
         <h1 className="hd tight" style={{ fontSize: "clamp(2.2rem, 5vw, 3.6rem)", marginBottom: 20 }}>What our customers say.</h1>
-        <p style={{ color: "var(--graphite)", fontSize: 16, lineHeight: 1.6, maxWidth: 520 }}>Homeowners, landlords and businesses on working with Kali Construction.</p>
+        <p style={{ color: "var(--graphite)", fontSize: 16, lineHeight: 1.6, maxWidth: 520, margin: "0 auto" }}>Homeowners, landlords and businesses on working with Kali Construction.</p>
       </section>
 
       <section className="wrap">

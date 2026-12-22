@@ -114,7 +114,6 @@ export const COMMERCIAL_OPTIONS = {
   sites: ["1", "2–5", "6–20", "21+"],
 };
 
-export const CALLBACK_TIMES = ["Morning", "Afternoon", "Evening"];
 
 // Services page "Book" buttons link to /quote?service=<slug>. The quote form preselects the matching service.
 export const serviceSlug = (title: string) => title.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

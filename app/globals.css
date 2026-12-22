@@ -1,14 +1,14 @@
 /* ------------------------------------------------------------------
    Kali Construction design system
    Palette (sampled from the approved colour hierarchy image):
-   1 Charcoal #454746 primary: hero, dark sections, headings
+   1 Charcoal #454745 primary: hero, dark sections, headings
    2 Lime #ddeb60 accent: call-to-action buttons, selected options, small highlights
    3 Warm cream #f0efea background: light sections, cards, content areas
    4 Off-white #f6f6f4 neutral: text on dark, light surfaces, contrast
    Swap values here only.
 ------------------------------------------------------------------- */
 :root {
-  --ink: #454746;            /* 1 charcoal */
+  --ink: #454745;            /* 1 charcoal */
   --ink-2: #505251;          /* charcoal, raised surface */
   --ink-3: #5d605f;          /* charcoal, lines on dark */
   --white: #f6f6f4;          /* 4 off-white: cards, light surfaces, text on dark */
@@ -223,32 +223,17 @@ select.field option { color: var(--ink); }
 .hiw-section .section { padding-top: 56px; padding-bottom: 56px; }
 /* Home: hero and How it works are both charcoal, so close the gap between them */
 .hero + .hiw-section .section { padding-top: 0; }
-.art-svg { width: 100%; height: auto; display: block; overflow: visible; }
+/* Home: light backdrop (#E8E8E1) behind the white cards, dark text */
+.hiw-section.hiw-light { background: var(--sand-card); }
+.hiw-section.hiw-light .eyebrow { color: var(--graphite); }
+.hiw-section.hiw-light .section > .hd { color: var(--ink); }
+.hero + .hiw-section.hiw-light .section { padding-top: 56px; }
 .hiw-cards { align-items: stretch; gap: 16px; }
 .hiw-card { background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.hiw-card-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
-.hiw-icon { width: 56px; flex-shrink: 0; }
 .hiw-card-title { font-size: 18px; text-transform: uppercase; }
 .hiw-card-body { color: var(--graphite); font-size: 14px; line-height: 1.55; }
 .hiw-card-link { margin-top: auto; }
 
-/* Icon tile animations: tile pops in once, then one simple motion per step */
-@keyframes t-pop { 0% { transform: scale(.8); opacity: 0; } 70% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
-@keyframes t-wave { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
-@keyframes t-draw { 0%, 12% { stroke-dashoffset: var(--len); } 40%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: var(--len); } }
-
-.t-draw { stroke-dasharray: var(--len); stroke-dashoffset: 0; }
-.art-svg.play .t-tile { animation: t-pop .55s cubic-bezier(.34, 1.56, .64, 1) both; }
-.art-svg.play .t-wave { animation: t-wave 1.6s ease-in-out infinite; }
-.art-svg.play .t-wave.w2 { animation-delay: .35s; }
-.art-svg.play .t-draw { animation: t-draw 4s ease-in-out infinite; }
-@keyframes t-spin { 0%, 15% { transform: rotate(0deg); } 65%, 100% { transform: rotate(360deg); } }
-.art-svg.play .t-spin { animation: t-spin 3.6s ease-in-out infinite; }
-.art-svg.play .t-draw-late { animation-delay: .5s; }
-
-@media (prefers-reduced-motion: reduce) {
-  .art-svg * { animation: none !important; }
-}
 
 /* ---- Testimonials ---- */
 .t-grid { column-count: 3; column-gap: 20px; }
@@ -271,14 +256,16 @@ select.field option { color: var(--ink); }
 
 /* ---- About page (scoped with .about-*) ---- */
 .about-sec { padding-top: 0; padding-bottom: 88px; }
+.about-sec:first-of-type:has(.about-intro) { padding-bottom: 48px; }
 .about-sec:first-of-type { padding-top: 80px; }
-.about-intro { text-align: left; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.about-intro { max-width: 720px; margin: 0 auto; text-align: left; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.about-intro .eyebrow, .about-intro h1 { align-self: center; text-align: center; }
 .about-intro h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 2px; }
 .about-intro-p { color: var(--graphite); font-size: 17px; line-height: 1.7; max-width: 720px; }
 .about-intro-p:first-of-type { color: var(--ink); font-size: 19px; font-weight: 500; }
 .about-h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); margin-bottom: 32px; }
 /* Dark band: splits the page so light and dark sections alternate (intro light, why us dark, who we work with light, CTA dark) */
-.about-band { background: var(--ink); padding-top: 72px; }
+.about-band { background: var(--ink); padding-top: 56px; }
 .about-band .eyebrow { color: var(--stone-on-dark); }
 .about-band .about-h2 { color: var(--white); }
 .about-band + .about-sec { padding-top: 72px; }
@@ -340,6 +327,8 @@ select.field option { color: var(--ink); }
 @media (max-width: 720px) {
   .about-sec { padding-bottom: 64px; }
   .about-sec:first-of-type { padding-top: 48px; }
+  .about-sec:first-of-type:has(.about-intro) { padding-bottom: 36px; }
+  .about-band { padding-top: 40px; }
   .about-grid, .about-company { grid-template-columns: 1fr; gap: 16px; }
   .about-list { grid-template-columns: 1fr; }
   .about-intro-p { font-size: 16px; }
@@ -395,4 +384,9 @@ select.field option { color: var(--ink); }
 @media (max-width: 520px) {
   .opt-grid { grid-template-columns: minmax(0, 1fr); }
   .opt-grid.short { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Tablet: three columns are too narrow for the service tags, so the Services grid uses two */
+@media (min-width: 769px) and (max-width: 1000px) {
+  .services-grid .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

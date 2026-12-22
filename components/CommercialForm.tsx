@@ -1,16 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { CALLBACK_TIMES, COMMERCIAL_OPTIONS, CONTACT } from "@/lib/content";
+import { COMMERCIAL_OPTIONS, CONTACT } from "@/lib/content";
+import ChoiceAccordion from "@/components/ChoiceAccordion";
 import { submitForm } from "@/lib/submit";
 
 export default function CommercialForm() {
   const [help, setHelp] = useState(COMMERCIAL_OPTIONS.help[0]);
   const [looking, setLooking] = useState(COMMERCIAL_OPTIONS.looking[0]);
   const [sites, setSites] = useState(COMMERCIAL_OPTIONS.sites[0]);
-  const [callback, setCallback] = useState("");
   const [error, setError] = useState("");
-  const [open, setOpen] = useState<Record<string, boolean>>({});
   const [state, setState] = useState<"idle" | "sending" | "done" | "email" | "error">("idle");
   const [emailDraft, setEmailDraft] = useState("");
 
@@ -36,7 +35,6 @@ export default function CommercialForm() {
         `Company: ${value("company")}`,
         `Phone: ${value("phone")}`,
         `Email: ${value("email")}`,
-        `Preferred callback: ${callback || "Not specified"}`,
         `Details: ${value("message")}`,
       ].join("\n");
       setEmailDraft(`mailto:${CONTACT.email}?subject=${encodeURIComponent("Kali Construction commercial enquiry")}&body=${encodeURIComponent(body)}`);
@@ -51,7 +49,7 @@ export default function CommercialForm() {
       <div className="card-white" style={{ padding: 40, textAlign: "center" }}>
         <div className="check-pop" style={{ width: 56, height: 56, borderRadius: 9999, background: "var(--lime)", border: 0, display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: 24, marginBottom: 16 }}>✓</div>
         <h3 className="hd tight" style={{ fontSize: 24, marginBottom: 8 }}>Enquiry received.</h3>
-        <p style={{ color: "var(--graphite)", fontSize: 15 }}>We’ll be in touch during your preferred callback time.</p>
+        <p style={{ color: "var(--graphite)", fontSize: 15 }}>We’ll be in touch within 24 hours.</p>
       </div>
     );
   }
@@ -66,27 +64,12 @@ export default function CommercialForm() {
     );
   }
 
-  // One accordion row per question. All closed to start; the current choice shows on the row.
-  const group = (id: string, label: string, opts: readonly string[], val: string, set: (v: string) => void, cols: number) => (
-    <div className={`acc-item${open[id] ? " open" : ""}`}>
-      <button type="button" id={`${id}-btn`} className="acc-btn" aria-expanded={Boolean(open[id])} aria-controls={`${id}-panel`} onClick={() => setOpen((o) => ({ ...o, [id]: !o[id] }))}>
-        <span>{label}</span>
-        <span className="acc-side"><span>{val}</span><span className="acc-plus" aria-hidden="true">+</span></span>
-      </button>
-      <div id={`${id}-panel`} role="region" aria-labelledby={`${id}-btn`} className="acc-panel" hidden={!open[id]}>
-        <div className={`opt-grid${opts.every((o) => o.length <= 5) ? " short" : ""}`} style={{ "--cols": cols } as React.CSSProperties}>
-          {opts.map((o) => <button type="button" key={o} className={`opt${val === o ? " active" : ""}`} aria-pressed={val === o} onClick={() => { set(o); setOpen((s) => ({ ...s, [id]: false })); document.getElementById(`${id}-btn`)?.focus(); }}>{o}</button>)}
-        </div>
-      </div>
-    </div>
-  );
-
   return (
     <form onSubmit={onSubmit} noValidate className="card-white commercial-form" style={{ padding: 28 }}>
       <div className="acc">
-        {group("c-help", "What can we help you with?", COMMERCIAL_OPTIONS.help, help, setHelp, 4)}
-        {group("c-looking", "What are you looking for?", COMMERCIAL_OPTIONS.looking, looking, setLooking, 3)}
-        {group("c-sites", "How many properties or sites is this for?", COMMERCIAL_OPTIONS.sites, sites, setSites, 4)}
+        <ChoiceAccordion id="c-help" label="What can we help you with?" options={COMMERCIAL_OPTIONS.help} value={help} onChange={setHelp} cols={4} />
+        <ChoiceAccordion id="c-looking" label="What are you looking for?" options={COMMERCIAL_OPTIONS.looking} value={looking} onChange={setLooking} cols={3} />
+        <ChoiceAccordion id="c-sites" label="How many properties or sites is this for?" options={COMMERCIAL_OPTIONS.sites} value={sites} onChange={setSites} cols={4} />
       </div>
       <div style={{ marginBottom: 16 }}>
         <label className="field-label" htmlFor="c-where">Where is the work needed?</label>
@@ -97,13 +80,6 @@ export default function CommercialForm() {
         <div><label className="field-label" htmlFor="c-co">Company name</label><input id="c-co" name="company" className="field" placeholder="Acme Properties Ltd" /></div>
         <div><label className="field-label" htmlFor="c-ph">Phone number</label><input id="c-ph" name="phone" className="field" placeholder="07700 900000" /></div>
         <div><label className="field-label" htmlFor="c-em">Email address</label><input id="c-em" name="email" type="email" className="field" placeholder="jane@company.com" /></div>
-      </div>
-      <div style={{ marginBottom: 16 }}>
-        <label className="field-label" htmlFor="c-cb">Preferred Callback Time</label>
-        <select id="c-cb" name="callback" className={`field${callback ? "" : " is-empty"}`} value={callback} onChange={(e) => setCallback(e.target.value)}>
-          <option value="" disabled>Select a time</option>
-          {CALLBACK_TIMES.map((t) => <option key={t} value={t}>{t}</option>)}
-        </select>
       </div>
       <div style={{ marginBottom: 16 }}>
         <label className="field-label" htmlFor="c-msg">Tell us what you need</label>

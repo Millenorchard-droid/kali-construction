@@ -23,7 +23,7 @@ export default function Home() {
       </section>
 
       {/* How it works (Point 6: approved card layout, same wording as Services) */}
-      <section className="hiw-section">
+      <section className="hiw-section hiw-light">
         <div className="section">
           <p className="eyebrow" style={{ marginBottom: 12 }}>How it works</p>
           <h2 className="hd tight" style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)", marginBottom: 28 }}>Simple from start to finish.</h2>
